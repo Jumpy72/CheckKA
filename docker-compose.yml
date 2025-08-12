@@ -1,0 +1,13 @@
+services:
+  checkka:
+    build: .
+    image: checkka:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - env.list
+    volumes:
+      - checkka-cache:/app/cache
+volumes:
+  checkka-cache:
